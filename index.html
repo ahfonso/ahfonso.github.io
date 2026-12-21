@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajsa’s Life Sim</title>
+<meta name="theme-color" content="#7b5cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life Sim">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🌱%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#eef7f4;--card:#fff;--ink:#1d2b3a;--mut:#5d6f80;--line:#d5e4df;--plum:#7b5cff;--green:#2fc774;--coral:#ff6b8b;--sun:#ffc857;--sky:#4cc9f0;--w1:#cde8ff;--w2:#f1e6ff;--fl:#ead3b4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121828;--card:#1c2438;--ink:#eef2fb;--mut:#a3b0c8;--line:#2d3957;--w1:#26345c;--w2:#3a2b63;--fl:#4a3a4f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121828;--card:#1c2438;--ink:#eef2fb;--mut:#a3b0c8;--line:#2d3957;--w1:#26345c;--w2:#3a2b63;--fl:#4a3a4f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif;padding-bottom:84px}
+#app{max-width:520px;margin:0 auto;padding:14px}
+h1,h2,.coin,.lvl{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h1{font-size:24px;margin:0;font-weight:600}h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.sub{margin:0;color:var(--mut);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.coin{border:0;background:var(--sun);color:#3b2a00;font-size:18px;font-weight:600;padding:8px 16px;border-radius:99px;cursor:pointer;box-shadow:0 3px 0 #d9a52d}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.scene{position:relative;height:230px;border-radius:26px;overflow:hidden;margin-bottom:14px;background:linear-gradient(var(--w1),var(--w2) 70%);border:1px solid var(--line)}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:var(--fl)}
+.deco{position:absolute;font-size:44px;z-index:1}.deco.w{left:22px;top:26px}.deco.p{right:22px;bottom:34px;font-size:52px}
+.avwrap{position:absolute;left:50%;bottom:6px;width:150px;transform:translateX(-50%);z-index:2}
+.av{width:100%;display:block;overflow:visible}
+.plumb{animation:fl 2.6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:translateX(-50%) scale(1.1) rotate(-3deg)}}
+.chips{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:3}
+.chips span{background:#ffffffd9;color:#1d2b3a;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+.bar{display:grid;grid-template-columns:92px 1fr 30px;gap:8px;align-items:center;margin:9px 0;font-size:14.5px;font-weight:700}
+.trk{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.trk i.low{animation:pl 1.2s infinite}@keyframes pl{50%{opacity:.5}}
+.bar b{text-align:right;color:var(--mut)}
+.prog{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--sky));border-radius:99px;transition:width .6s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{border:0;border-radius:18px;padding:14px 8px;font:800 15px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:78px}
+.act span{font-size:26px}.act:active{transform:scale(.96)}.act:focus-visible,.tb:focus-visible,button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.act.wide{grid-column:span 2}.act small{font-weight:600;font-size:11.5px;color:var(--mut);line-height:1.2}
+.tbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tb{flex:1;max-width:100px;border:0;background:none;color:var(--mut);font:800 12px Nunito,system-ui,sans-serif;padding:6px 2px;border-radius:14px;cursor:pointer}
+.tb span{display:block;font-size:22px}.tb.on{background:var(--bg);color:var(--plum)}
+.sk{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.sk .ic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;background:var(--bg);border-radius:16px}
+.lvl{font-weight:600;color:var(--plum)}
+.tier{font-size:13px;font-weight:800;color:var(--mut);margin:14px 0 6px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--bg);margin-bottom:8px;border-left:6px solid var(--sky)}
+.item.medium{border-color:var(--plum)}.item.spicy{border-color:var(--coral)}
+.btn{border:0;border-radius:99px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;background:var(--green);color:#06301a;cursor:pointer;white-space:nowrap}
+.btn:disabled{background:var(--line);color:var(--mut);cursor:default}.btn.alt{background:var(--line);color:var(--ink)}
+.qrow{padding:10px 0;border-bottom:1px solid var(--line)}.qrow:last-child{border:0}
+.qs{display:flex;gap:8px;margin-top:6px}
+.qs button{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--mut);border-radius:12px;padding:6px;font:800 13px Nunito,system-ui,sans-serif;cursor:pointer}
+.qs button.on{background:var(--green);border-color:var(--green);color:#06301a}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tr{padding:12px;border-radius:18px;background:var(--bg);text-align:center;font-size:13px}
+.tr span{display:block;font-size:30px}.tr.lock{opacity:.4;filter:grayscale(1)}.tr b{display:block;font-size:14px}
+#toasts{position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:9;pointer-events:none}
+.toast{background:#1d2b3a;color:#fff;padding:9px 16px;border-radius:99px;font-weight:800;font-size:14px;animation:tin .3s}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+#sheet{display:none;position:fixed;inset:0;z-index:20}#sheet.open{display:block}
+.bk{position:absolute;inset:0;background:#0007}
+.sh{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:tin .25s}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font:800 15px Nunito,system-ui,sans-serif;margin:0 6px 8px 0;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#06301a}
+.sh{max-height:88vh;overflow:auto}.fl{display:block;font-weight:800;font-size:14px;margin-bottom:8px}.fl b{float:right;color:var(--plum)}.fl input[type=range]{padding:0;margin:6px 0 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select{width:100%;padding:11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Nunito,system-ui,sans-serif;margin-bottom:10px}
+.gl{display:flex;gap:6px;font-size:28px}.gl span{opacity:.25;filter:grayscale(1);transition:opacity .4s}.gl span.f{opacity:1;filter:none}
+.mut{color:var(--mut);font-size:14px}.err{padding:30px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><p class="err">Waking up Ajsa…</p></div>
+<div id="toasts" aria-live="polite"></div><div id="sheet"></div>
+<nav class="tbar" id="nav"></nav>
+<!-- 1) PASTE YOUR SUPABASE PROJECT URL AND ANON KEY BELOW (see README). Leave empty to try it in demo mode on one device. -->
+<script>window.ALS_CONFIG={url:"",key:""};</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WG=6;
+const NEEDS=[['food','Food','🍽️',9,'#ff9f5a'],['water','Water','💧',6,'#38b6ff'],['energy','Energy','🌙',4,'#7b5cff'],['body','Body','💪',2.5,'#ff6b8b'],['fun','Fun','🎈',2.5,'#ffc857'],['chill','Chill','🫧',2,'#4cc9f0']];
+const SK=[['gym','Gym','🏋️',['Newcomer','Regular','Mover','Iron Lady','Legend']],['nourish','Nourish','🥗',['Snacker','Plate Builder','Home Chef','Nourisher','Gourmet']],['rest','Rest','😴',['Night Owl','Wind-Downer','Dreamer','Sleep Sage','Moonkeeper']],['joy','Joy','🌈',['Grumbler','Smiler','Joy Seeker','Playful Soul','Sunbeam']]];
+const SKN=Object.fromEntries(SK.map(k=>[k[0],k[1]]));
+const SHOP=[['sweet','Voice note, just for you',3],['sweet','Playlist made for you',4],['sweet','Movie night over video call',6],['sweet','Favourite food delivered to your door',10],['sweet','A handwritten letter',12],['sweet','I plan a date, you just show up',15],['spicy','Steamy video call',14],['spicy','Massage night, no phones',18],['spicy','Wildcard: you choose, I deliver 😈',25]].map((x,i)=>({id:'s'+i,tier:x[0],name:x[1],cost:x[2]}));
+const QUESTS=[['cook','🍳','Cook dinner together (video call counts)'],['walk','🚶‍♀️','Walk and call at the same time'],['bed','🛏️','Both in bed by 23:00'],['kind','💌','Send each other one thing you appreciated today']];
+const ACH=[['first','🌱','First step','Log anything',s=>s.counts.total>=1],['plate','🥦','Full plate','Meal with veggies and protein',s=>s.counts.complete>=1],['plate10','👩‍🍳','Plate Pro','10 full plates',s=>s.counts.complete>=10],['walk','🚶‍♀️','Out and about','First long walk or stretch',s=>s.counts.light>=1],['week','🏆','Weekly Warrior','Complete a weekly quest',s=>s.weeksDone>=1],['st3','🔥','Cozy streak','3 mindful days',s=>s.streak.n>=3],['st7','🌙','Dream week','7 mindful days',s=>s.streak.n>=7],['frz','🧊','Mistakes are fine','Use a streak freeze',s=>s.freezeUsed>=1],['back','💪','Bounce back','Return after a miss',s=>s.comebacks>=1],['lv3','⭐','Level 3','Any skill to level 3',s=>Math.max(...Object.values(s.xp).map(lvl))>=3],['h1','💧','Hydrated','Reach your daily water goal',s=>(s.hdays||0)>=1],['h5','🌊','Water habit','Reach the water goal on 5 days',s=>(s.hdays||0)>=5],['red','💌','Treat yourself','Redeem a reward',s=>s.red.length>=1],['team','🤝','Dream team','Finish a shared quest',s=>s.teamDone>=1]];
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const ym=()=>ymd(Date.now()).slice(0,7);
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const lvl=x=>Math.floor(Math.sqrt(x/25))+1;
+const clamp=v=>Math.max(0,Math.min(100,v));
+const def=()=>({tokens:0,needs:Object.fromEntries(NEEDS.map(n=>[n[0],{v:70,t:Date.now()}])),xp:{gym:0,nourish:0,rest:0,joy:0},wk:{k:wk(),gym:0,light:0,paid:false},streak:{n:0,last:''},freezes:2,fzM:ym(),counts:{total:0,complete:0,light:0,gym:0},water:{d:ymd(Date.now()),n:0,paid:false},hdays:0,weeksDone:0,comebacks:0,freezeUsed:0,teamDone:0,ach:{},shop:SHOP,quests:QUESTS.map(q=>({id:q[0],e:q[1],n:q[2]})),props:[],red:[],sq:{k:wk()}});
+let _f,_tz;const hr=(t,tz)=>{if(_f===undefined||_tz!==tz){_tz=tz;try{_f=new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:tz})}catch(e){_f=new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23'})}}return +_f.format(t)};
+const curN=(s,id)=>{const n=s.needs[id]||{v:60,t:Date.now()},r=NEEDS.find(x=>x[0]===id)[3],st=s.set||{sl:23,wk:7},end=Date.now();let v=n.v;for(let t=Math.max(n.t,end-72*36e5);t<end;t+=9e5){const h=hr(t,st.tz),sl=st.sl>st.wk?(h>=st.sl||h<st.wk):(h>=st.sl&&h<st.wk);v-=r*.25*(sl?(id==='energy'?0:.25):1)}return clamp(v)};
+let S=null,ready=false,db,ref,role='a',prev=false,T='home',sheetOpen=false;
+function roll(s){const td=ymd(Date.now());s.set=s.set||{sl:23,wk:7};if(!s.quests)s.quests=QUESTS.map(q=>({id:q[0],e:q[1],n:q[2]}));if(!s.props)s.props=[];if(!s.water||s.water.d!==td)s.water={d:td,n:0,paid:false};if(s.wk.k!==wk())s.wk={k:wk(),gym:0,light:0,paid:false};if(s.sq.k!==wk())s.sq={k:wk()};if(s.fzM!==ym()){s.fzM=ym();s.freezes=2}}
+function add(s,id,a){const n=s.needs[id]=s.needs[id]||{v:60,t:Date.now()};n.v=clamp(curN(s,id)+a);n.t=Date.now()}
+function gain(s,m,sk,xp,tok=0){const o=lvl(s.xp[sk]);s.xp[sk]+=xp;s.tokens+=tok;m.push('+'+xp+' '+SKN[sk]+' XP'+(tok?' · +'+tok+' 🪙':''));const n=lvl(s.xp[sk]);if(n>o){s.tokens+=3;m.push('🎉 '+SKN[sk]+' level '+n+'! +3 🪙')}}
+const pts=w=>w.gym+w.light*.5;
+function wkCheck(s,m){if(!s.wk.paid&&pts(s.wk)>=3){s.wk.paid=true;s.weeksDone++;s.tokens+=5;m.push('🏆 Weekly quest complete! +5 🪙')}}
+const A={
+meal:(s,m,o)=>{add(s,'food',40+(o.veg?15:0)+(o.pro?15:0));const full=o.veg&&o.pro;s.counts.total++;if(full)s.counts.complete++;gain(s,m,'nourish',10+(o.veg?8:0)+(o.pro?8:0)+(o.home?6:0),full?2:1);if(full)m.push('Complete plate bonus ✨')},
+wind:(s,m,o={})=>{add(s,'energy',10);add(s,'chill',15);s.counts.total++;const t=ymd(Date.now()),st=s.streak;if(st.last===t){m.push('Streak already counted today 🌙');return}let b=0;const d=st.last?dayDiff(st.last,t):1;if(d===1)st.n++;else if(d===2&&s.freezes>0){s.freezes--;s.freezeUsed++;st.n++;m.push('🧊 Streak freeze used, streak safe!')}else{s.comebacks++;b=2;st.n=1;m.push('Welcome back! +2 🪙 comeback bonus')}st.last=t;gain(s,m,'rest',15+Math.min(st.n,7)*2+(o.n||0)*3,1+b)},
+rested:(s,m)=>{const t=ymd(Date.now());if(s.goodSleep===t){m.push('Good sleep already logged today 😴');return}s.goodSleep=t;add(s,'energy',60);s.counts.total++;gain(s,m,'rest',10,1)},
+gym:(s,m)=>{add(s,'body',40);s.counts.total++;s.counts.gym++;const over=pts(s.wk)>=3;s.wk.gym++;gain(s,m,'gym',over?8:25,over?0:2);if(over)m.push('Target already hit, extra is optional 💚');wkCheck(s,m)},
+light:(s,m)=>{add(s,'body',25);add(s,'chill',10);s.counts.total++;s.counts.light++;const over=pts(s.wk)>=3;s.wk.light++;gain(s,m,'gym',12,over?0:1);wkCheck(s,m)},
+water:(s,m)=>{const w=s.water;add(s,'water',18);s.counts.total++;w.n++;if(w.n<=WG)gain(s,m,'nourish',3);else m.push('Past your goal, nice 💧');if(w.n===WG&&!w.paid){w.paid=true;s.hdays=(s.hdays||0)+1;s.tokens+=1;m.push('💧 Water goal reached! +1 🪙')}},
+fun:(s,m)=>{add(s,'fun',30);s.counts.total++;gain(s,m,'joy',12)},
+chill:(s,m)=>{add(s,'chill',30);s.counts.total++;gain(s,m,'joy',12)}};
+async function act(fn){if(!ready){toast('Still connecting…');return}const s=structuredClone(S),m=[],keep=structuredClone(S);delete keep.prev;roll(s);if(R()==='a')s.set.tz=Intl.DateTimeFormat().resolvedOptions().timeZone;fn(s,m);s.prev=keep;ACH.forEach(a=>{if(!s.ach[a[0]]&&a[4](s)){s.ach[a[0]]=Date.now();m.push('🏅 '+a[2]+' unlocked!')}});S=s;render();const av=$('#av');if(av){av.classList.add('bump');setTimeout(()=>av.classList.remove('bump'),600)}m.forEach((x,i)=>setTimeout(()=>toast(x),i*350));try{await ref.set(s)}catch(e){toast('Could not save, try again')}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
+const R=()=>prev?'a':role;
+let unl=false;const adm=()=>unl;const nz=s=>{s.red=s.red||[];s.props=s.props||[];s.ach=s.ach||{};s.shop=s.shop||[];return s};
+const qlist=s=>s.quests||QUESTS.map(q=>({id:q[0],e:q[1],n:q[2]}));
+function qsheet(id){const x=id?qlist(S).find(q=>q.id===id):null;sheet(`<h2>${x?'Edit quest':'New quest'}</h2><input id="qe" maxlength="4" placeholder="Emoji" value="${x?esc(x.e):''}"><input id="qn" maxlength="90" placeholder="What do you do together?" value="${x?esc(x.n):''}"><button class="btn" data-go="qsave" data-id="${x?x.id:''}">Save</button>`)}
+function quests(s){const q=s.sq,ad=adm(),me=R()==='a',pr=s.props||[];
+return `<header class="top"><h1>Shared quests</h1><p class="sub">Reset every Monday</p></header><section class="card">`+qlist(s).map(x=>{const d=q[x.id]||{};return `<div class="qrow"><div>${esc(x.e)} ${esc(x.n)} ${d.paid?'✅ +3 🪙':''}</div><div class="qs">${[['p','Afonso'],['a','Ajsa']].map(r=>`<button class="${d[r[0]]?'on':''}" ${R()!==r[0]?'disabled':''} data-q="${x.id}">${d[r[0]]?'✓ ':''}${r[1]}</button>`).join('')}${ad?`<button style="flex:0 0 44px" data-x="qedit|${x.id}" aria-label="Edit">✏️</button><button style="flex:0 0 44px" data-x="qdel|${x.id}" aria-label="Remove">✕</button>`:''}</div></div>`}).join('')+`</section>`
++(ad&&pr.length?`<section class="card"><h2>Ajsa’s ideas 💡</h2>${pr.map(p=>`<div class="qrow"><div>${esc(p.n)}</div><div class="qs"><button data-x="qok|${p.id}">✓ Add</button><button data-x="qno|${p.id}">Dismiss</button></div></div>`).join('')}</section>`:'')
++`<div style="display:flex;gap:8px;flex-wrap:wrap">${ad?'<button class="btn" data-x="qadd">+ New quest</button>':''}${me?'<button class="btn alt" data-x="qprop">💡 Propose a quest</button>':''}</div>${me&&pr.length?`<p class="mut" style="margin-top:10px">${pr.length} idea${pr.length>1?'s':''} waiting for Afonso</p>`:''}<p class="mut" style="margin-top:10px">Both tick their own side. When both are done, Ajsa earns 3 🪙.</p>`}
+async function sha(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('als:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'als:'+p)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h}}
+function chkUnl(){let k='';try{k=sessionStorage.getItem('alsUnl')||''}catch(e){}unl=!!(k&&S&&S.set&&S.set.pw===k)}
+function adminCard(s){const own=role==='p',pw=s.set&&s.set.pw,c='<section class="card" style="margin-top:14px">';
+if(own&&prev)return c+'<button class="btn alt" data-x="prev">Back to your view</button></section>';
+if(!adm())return pw?c+'<h2>🔒 Afonso’s corner</h2><p class="mut">Enter the password to reset or edit the game.</p><input id="pw" type="password" placeholder="Password" autocomplete="off"><button class="btn" data-x="unlock">Unlock</button></section>':(own?c+'<h2>🔒 Afonso’s corner</h2><p class="mut">Set a password to protect resets and editing.</p><button class="btn" data-x="setpw">Set password</button></section>':'');
+return c+'<h2>Afonso’s settings</h2><div style="display:flex;gap:8px;flex-wrap:wrap">'+(own?'<button class="btn alt" data-x="prev">Preview as Ajsa</button>':'')+'<button class="btn alt" data-x="reset">Reset everything</button>'+(own?'<button class="btn alt" data-x="setpw">'+(pw?'Change password':'Set password')+'</button>':'')+'<button class="btn alt" data-x="lock">Lock again</button></div></section>'}
+async function undo(){if(!ready||!S.prev){toast('Nothing to undo');return}S=nz(S.prev);render();toast('Undid the last action');try{await ref.set(S)}catch(e){toast('Could not save, try again')}}
+function adjust(){const s=S,st=s.set||{sl:23,wk:7},td=ymd(Date.now()),w=s.water&&s.water.d===td?s.water.n:0,k=s.wk.k===wk()?s.wk:{gym:0,light:0};const F=(id,l,v)=>`<label class="fl">${l}<input id="${id}" type="number" min="0" value="${v}"></label>`;
+sheet(`<h2>Adjust to real life</h2><p class="mut">Set how things are right now, or fix a mistake. Bars start dropping from this moment.</p>`+NEEDS.map(n=>{const c=Math.round(curN(s,n[0]));return `<label class="fl">${n[2]} ${n[1]}<b id="o_${n[0]}">${c}</b><input type="range" id="n_${n[0]}" min="0" max="100" value="${c}"></label>`}).join('')+`<div class="row2">${F('f_tok','Tokens 🪙',s.tokens)}${F('f_wat','Glasses today 💧',w)}${F('f_gym','Gym sessions this week',k.gym)}${F('f_lt','Walks or stretches this week',k.light)}${F('f_str','Mindful streak (days)',s.streak.n)}${F('f_frz','Freezes left',s.freezes)}${F('f_sl','Bedtime hour (0-23)',st.sl)}${F('f_wk','Wake-up hour (0-23)',st.wk)}${SK.map(q=>F('f_x_'+q[0],q[1]+' XP',s.xp[q[0]])).join('')}</div><button class="btn" data-go="adj" style="margin-top:8px">Save</button> <button class="btn alt" data-c="1" style="margin-top:8px">Cancel</button>`)}
+function avatar(avg){const c=avg>=60?'#3ddc84':avg>=35?'#ffc857':'#ff6b6b',mo=avg>=60?'M52 78q8 9 16 0':avg>=35?'M53 80h14':'M52 83q8-8 16 0';
+return `<svg class="av" viewBox="0 -30 120 180" aria-hidden="true"><ellipse cx="60" cy="144" rx="34" ry="6" fill="#0003"/><path d="M34 146v-40q0-20 26-20t26 20v40z" fill="#ff6b8b"/><circle cx="60" cy="64" r="26" fill="#f2c6a0"/><path d="M31 68q-6-42 29-42t29 42q-7-20-29-20T31 68z" fill="#3b2a63"/><path d="M32 62q-6 30 6 42-8-20 2-36zM88 62q6 30-6 42 8-20-2-36z" fill="#3b2a63"/><circle cx="50" cy="68" r="3" fill="#2a2145"/><circle cx="70" cy="68" r="3" fill="#2a2145"/><circle cx="43" cy="77" r="4.5" fill="#ff8fa0" opacity=".6"/><circle cx="77" cy="77" r="4.5" fill="#ff8fa0" opacity=".6"/><path d="${mo}" stroke="#2a2145" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="plumb"><path d="M60-24l11 15-11 15-11-15z" fill="${c}"/><path d="M60-24l11 15H49z" fill="#fff6"/></g></svg>`}
+function home(s){const wn=s.water&&s.water.d===ymd(Date.now())?s.water.n:0,v=NEEDS.map(n=>curN(s,n[0])),avg=v.reduce((a,b)=>a+b,0)/6,w=s.wk.k===wk()?s.wk:{gym:0,light:0},p=pts(w);
+const lo=['Hungry 🍽️','Thirsty 💧','Sleepy 😴','Restless 🏃‍♀️','Bored 🥱','Wired 😵‍💫'],hi=['Well fed 😋','Hydrated 💦','Well rested ✨','Strong 💪','Delighted 😄','Zen 🧘‍♀️'];
+let ch=[];v.forEach((x,i)=>{if(x<30)ch.push(lo[i]);else if(x>=80)ch.push(hi[i])});if(s.streak.n>=3)ch.push('Cozy streak 🔥');if(p>=3)ch.push('Weekly champ 🏆');
+const bars=NEEDS.map((n,i)=>`<div class="bar"><span>${n[2]} ${n[1]}</span><div class="trk"><i class="${v[i]<25?'low':''}" style="width:${v[i]}%;background:${n[4]}"></i></div><b>${Math.round(v[i])}</b></div>`).join('');
+const B=[['meal','🍽️','Meal'],['water','💧','Glass of water'],['wind','🌙','Mindful time','Read, wind down, no phone…'],['rested','☀️','Good sleep (7h+)'],['gym','🏋️','Gym session'],['light','🚶‍♀️','Long walk or stretch'],['fun','🎈','Fun time'],['chill','🫧','Chill time']];
+return `<header class="top"><div><h1>Ajsa’s Life Sim</h1><p class="sub">${R()==='a'?'Your day, your pace':'Afonso’s view'}</p></div><button class="coin" data-t="shop" aria-label="Tokens">🪙 ${s.tokens}</button></header>
+<section class="scene"><span class="deco w">🪟</span><span class="deco p">🪴</span><div class="avwrap" id="av">${avatar(avg)}</div><div class="chips">${ch.slice(0,3).map(c=>'<span>'+c+'</span>').join('')}</div></section>
+<section class="card"><h2>Needs</h2>${bars}</section>
+<section class="card"><h2>Water today</h2><div class="gl">${Array.from({length:WG},(_,i)=>`<span class="${i<wn?'f':''}">💧</span>`).join('')}</div><div class="mut" style="margin-top:6px">${wn} of ${WG} glasses${wn>=WG?' · goal reached 🎉':' · hit the goal for +1 🪙'}</div></section>
+<section class="card"><h2>This week: 3 sessions</h2><div class="prog"><i style="width:${Math.min(100,p/3*100)}%"></i></div><div class="mut">${p} of 3 · a long walk or stretch counts as half a session${p>=3?'<br>Target reached. Anything extra is optional 💚':''}</div><div class="mut" style="margin-top:8px">🌙 Mindful streak: ${s.streak.n} days · 🧊 Freezes left this month: ${s.freezes}</div></section>
+<section class="card"><h2>Log something</h2><div class="grid">${B.map((b,i)=>`<button class="act" data-a="${b[0]}"><span>${b[1]}</span>${b[2]}${b[3]?`<small>${b[3]}</small>`:''}</button>`).join('')}</div></section>
+<section class="card"><h2>Fix or calibrate</h2><div class="grid"><button class="act" data-x="undo"><span>↩️</span>Undo last log</button><button class="act" data-x="adj"${adm()?'':' hidden style="display:none"'}><span>✏️</span>Adjust stats</button></div></section>`}
+function skills(s){return `<header class="top"><h1>Skills</h1><button class="coin" data-t="shop">🪙 ${s.tokens}</button></header>`+SK.map(k=>{const x=s.xp[k[0]],l=lvl(x),lo=25*(l-1)**2,hi=25*l*l,t=k[3][Math.min(4,Math.floor((l-1)/2))];return `<section class="card sk"><div class="ic">${k[2]}</div><div><div><b>${k[1]}</b> <span class="lvl">Lv ${l} · ${t}</span></div><div class="prog"><i style="width:${(x-lo)/(hi-lo)*100}%"></i></div><div class="mut">${hi-x} XP to level ${l+1}</div></div></section>`}).join('')+`<section class="card"><h2>How it works</h2><p class="mut">Needs slowly drop through the day and refill when you log. Complete meals (veggies and protein) earn bonus XP. Level-ups pay 3 🪙. Missing a day is fine: freezes protect your streak.</p></section>`}
+function quests0(s){const q=s.sq;return `<header class="top"><h1>Shared quests</h1><p class="sub">Reset every Monday</p></header><section class="card">`+QUESTS.map(x=>{const d=q[x[0]]||{};return `<div class="qrow"><div>${x[1]} ${x[2]} ${d.paid?'✅ +3 🪙':''}</div><div class="qs">${[['p','Afonso'],['a','Ajsa']].map(r=>`<button class="${d[r[0]]?'on':''}" ${R()!==r[0]?'disabled':''} data-q="${x[0]}">${d[r[0]]?'✓ ':''}${r[1]}</button>`).join('')}</div></div>`}).join('')+`</section><p class="mut">Both tick their own side. When both are done, Ajsa earns 3 🪙.</p>`}
+function shop(s){const TI={sweet:'🍬 Sweet',medium:'💝 Medium',spicy:'🔥 Spicy'},me=R()==='a',ad=adm();
+const items=['sweet','spicy'].map(t=>{const l=s.shop.filter(i=>i.tier===t);return l.length?`<div class="tier">${TI[t]}</div>`+l.map(i=>`<div class="item ${t}"><span>${esc(i.name)}</span><span>${me?`<button class="btn" data-x="buy|${i.id}" ${s.tokens<i.cost?'disabled':''}>${i.cost} 🪙</button>`:`<b>${i.cost} 🪙</b>`}${ad?` <button class="btn alt" data-x="del|${i.id}" aria-label="Remove">✕</button>`:''}</span></div>`).join(''):''}).join('');
+const reds=s.red.map(r=>{const stx={pending:'Waiting 💌',later:'Postponed 🌙',done:'Delivered ✅'}[r.st];let b='';if(me&&r.st==='pending')b=`<button class="btn alt" data-r="later|${r.id}">Not tonight</button>`;if(me&&r.st==='later')b=`<button class="btn" data-r="pending|${r.id}">Ready now</button>`;if(ad&&r.st==='pending')b+=`<button class="btn" data-r="done|${r.id}">Mark done</button>`;return `<div class="item ${r.tier}"><span>${esc(r.name)}<br><span class="mut">${stx}</span></span>${b}</div>`}).join('');
+return `<header class="top"><h1>Reward shop</h1><div class="coin">🪙 ${s.tokens}</div></header>${ad?'<button class="btn" data-x="add" style="margin-bottom:8px">+ Add a reward</button>':''}${items}<div class="tier">Redeemed</div>${reds||'<p class="mut">Nothing redeemed yet.</p>'}`}
+function trophies(s){const n=Object.keys(s.ach).length;return `<header class="top"><h1>Trophies</h1><p class="sub">${n} of ${ACH.length}</p></header><div class="ach">${ACH.map(a=>`<div class="tr ${s.ach[a[0]]?'':'lock'}"><span>${a[1]}</span><b>${a[2]}</b>${a[3]}</div>`).join('')}</div>${adminCard(s)}<button class="btn alt" data-w="switch" style="margin-top:12px">Switch person</button>`}
+function render(){if(!S)return;if(!role){picker();return}const s=S;$('#app').innerHTML={home,skills,quests,shop,trophies}[T](s);$('#nav').innerHTML=[['home','🏡','Home'],['skills','⭐','Skills'],['quests','🤝','Quests'],['shop','🪙','Shop'],['trophies','🏅','Trophies']].map(t=>`<button class="tb ${T===t[0]?'on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+function sheet(h){sheetOpen=true;$('#sheet').innerHTML='<div class="bk" data-c="1"></div><div class="sh">'+h+'</div>';$('#sheet').classList.add('open')}
+function closeSheet(){sheetOpen=false;$('#sheet').classList.remove('open');$('#sheet').innerHTML=''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-t],[data-q],[data-r],[data-x],[data-o],[data-c],[data-go]');if(!b||b.disabled)return;const d=b.dataset;
+if(d.t){T=d.t;render();scrollTo(0,0)}
+else if(d.a==='meal')sheet('<h2>What was on the plate?</h2><p class="mut">A complete meal earns bonus XP and a bonus token.</p><button class="chip" data-o="veg">🥦 Veggies</button><button class="chip" data-o="pro">🍗 Healthy protein</button><button class="chip" data-o="home">🏠 Cooked at home</button><br><button class="btn" data-go="meal" style="margin-top:8px">Log meal</button>');
+else if(d.a==='wind')sheet('<h2>Mindful time</h2><p class="mut">What did you do? Pick any, each adds a little Rest XP.</p><button class="chip" data-o="r">📖 Read</button><button class="chip" data-o="w">🛁 Wind down</button><button class="chip" data-o="n">📵 No phone</button><button class="chip" data-o="b">🧘 Breathe or meditate</button><button class="chip" data-o="j">✍️ Journal</button><button class="chip" data-o="m">🎵 Calm music</button><br><button class="btn" data-go="mind" style="margin-top:8px">Log mindful time</button>');
+else if(d.a)act((s,m)=>A[d.a](s,m));
+else if(d.o)b.classList.toggle('on');
+else if(d.go==='meal'){const o={};document.querySelectorAll('#sheet .chip.on').forEach(c=>o[c.dataset.o]=1);closeSheet();act((s,m)=>A.meal(s,m,o))}
+else if(d.go==='mind'){const n=document.querySelectorAll('#sheet .chip.on').length;closeSheet();act((s,m)=>A.wind(s,m,{n:Math.min(n,4)}))}
+else if(d.go==='qsave'){const n=$('#qn').value.trim(),e=$('#qe').value.trim()||'⭐',id=d.id;if(!n)return toast('Give the quest a name');closeSheet();act(s=>{if(id){const x=s.quests.find(q=>q.id===id);if(x){x.n=n;x.e=e}}else s.quests.push({id:'q'+Date.now(),e,n})})}
+else if(d.go==='qpr'){const n=$('#qn').value.trim();if(!n)return toast('Write your idea first');closeSheet();act((s,m)=>{s.props.push({id:'p'+Date.now(),n:n.slice(0,90)});s.props=s.props.slice(-10);m.push('Idea sent to Afonso 💡')})}
+else if(d.go==='pw'){const p=$('#np').value;if(p.length<4)return toast('At least 4 characters');sha(p).then(h=>{closeSheet();act(s=>{s.set.pw=h})})}
+else if(d.go==='adj'){const g=id=>parseFloat($('#'+id).value),i=id=>Math.max(0,Math.round(g(id))||0);closeSheet();act(s=>{const td=ymd(Date.now()),pd=s.water&&s.water.d===td&&s.water.paid;NEEDS.forEach(n=>{s.needs[n[0]]={v:g('n_'+n[0]),t:Date.now()}});s.tokens=i('f_tok');s.water={d:td,n:i('f_wat'),paid:!!pd||i('f_wat')>=WG};s.wk.gym=i('f_gym');s.wk.light=i('f_lt');if(pts(s.wk)>=3)s.wk.paid=true;s.streak.n=i('f_str');s.freezes=i('f_frz');s.set.sl=Math.min(23,i('f_sl'));s.set.wk=Math.min(23,i('f_wk'));SK.forEach(k=>{s.xp[k[0]]=i('f_x_'+k[0])})})}
+else if(d.go==='add'){const n=$('#nn').value.trim(),c=parseInt($('#nc').value,10);if(!n||!(c>0))return toast('Add a name and a cost');const t=$('#nt').value;closeSheet();act(s=>s.shop.push({id:'u'+Date.now(),tier:t,name:n.slice(0,80),cost:Math.min(c,99)}))}
+else if(d.c)closeSheet();
+else if(d.q){const r=R();act((s,m)=>{const q=s.sq[d.q]=s.sq[d.q]||{};q[r]=!q[r];if(q.p&&q.a&&!q.paid){q.paid=true;s.tokens+=3;s.teamDone++;m.push('🤝 Quest done together! +3 🪙')}})}
+else if(d.r){const[st,id]=d.r.split('|');act(s=>{const r=s.red.find(x=>x.id===id);if(r)r.st=st})}
+else if(d.x){const[k,id]=d.x.split('|');
+if(k==='undo')undo();else if(k==='unlock')sha($('#pw').value).then(h=>{if(S.set&&S.set.pw&&h===S.set.pw){unl=true;try{sessionStorage.setItem('alsUnl',h)}catch(e){}render();toast('Afonso’s view unlocked')}else toast('Wrong password')});else if(k==='lock'){unl=false;try{sessionStorage.removeItem('alsUnl')}catch(e){}render()}else if(k==='setpw')sheet('<h2>Password for Afonso’s view</h2><p class="mut">Share it with Ajsa if she should be able to reset or edit things. It is a light lock for the two of you, not bank-level security.</p><input id="np" type="password" placeholder="New password" autocomplete="off"><button class="btn" data-go="pw">Save</button>');else if(k==='adj'){if(adm())adjust()}
+else if(k==='qadd'){if(adm())qsheet('')}
+else if(k==='qedit'){if(adm())qsheet(id)}
+else if(k==='qdel'){if(adm())act(s=>{s.quests=s.quests.filter(q=>q.id!==id)})}
+else if(k==='qok'){if(adm())act((s,m)=>{const p=s.props.find(x=>x.id===id);if(p){s.quests.push({id:'q'+Date.now(),e:'💡',n:p.n});s.props=s.props.filter(x=>x.id!==id);m.push('Quest added ✓')}})}
+else if(k==='qno'){if(adm())act(s=>{s.props=s.props.filter(x=>x.id!==id)})}
+else if(k==='qprop')sheet('<h2>Propose a quest</h2><p class="mut">An idea for something you could do together. Afonso will see it.</p><input id="qn" maxlength="90" placeholder="e.g. Cook the same recipe on a video call"><button class="btn" data-go="qpr">Send idea</button>');else if(k==='buy')act((s,m)=>{const i=s.shop.find(x=>x.id===id);if(!i||s.tokens<i.cost){m.push('Not enough tokens yet');return}s.tokens-=i.cost;s.red.unshift({id:'r'+Date.now(),name:i.name,tier:i.tier,st:'pending'});s.red=s.red.slice(0,30);m.push('Redeemed 💌 '+i.name)});
+else if(k==='del')act(s=>{s.shop=s.shop.filter(x=>x.id!==id)});
+else if(k==='add')sheet('<h2>New reward</h2><input id="nn" placeholder="What can Ajsa claim?" maxlength="80"><input id="nc" type="number" min="1" max="99" placeholder="Cost in tokens"><select id="nt"><option value="sweet">Sweet</option><option value="spicy">Spicy</option></select><button class="btn" data-go="add">Add to shop</button>');
+else if(k==='prev'){prev=!prev;render()}
+else if(k==='reset'){if(b.dataset.sure){act(s=>{Object.assign(s,def())})}else{b.dataset.sure=1;b.textContent='Tap again to erase everything'}}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.type==='range'){const o=$('#o_'+t.id.slice(2));if(o)o.textContent=t.value}});
+const CFG=window.ALS_CONFIG||{},LOCAL=!(CFG.url&&CFG.key),API=(CFG.url||'')+'/rest/v1/game',HD={apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'};
+const st=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+let lastJ='',saving=0;
+ref={set:async d=>{saving++;try{lastJ=st(d);if(LOCAL){localStorage.setItem('alsLocal',JSON.stringify(d));return}const r=await fetch(API+'?on_conflict=id',{method:'POST',headers:{...HD,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:'ajsa',data:d,updated_at:new Date().toISOString()})});if(!r.ok)throw new Error('save '+r.status)}finally{saving--}}};
+async function pull(){if(LOCAL){const j=localStorage.getItem('alsLocal');return j?JSON.parse(j):null}const r=await fetch(API+'?id=eq.ajsa&select=data',{headers:HD});if(!r.ok)throw new Error('load '+r.status);const a=await r.json();return a.length?a[0].data:null}
+function take(d){ready=true;S=nz(d||def());(S.shop||[]).forEach(i=>{if(i.tier==='medium')i.tier='sweet'});(S.red||[]).forEach(r=>{if(r.tier==='medium')r.tier='sweet'});chkUnl();render()}
+async function tick(first){try{const d=await pull(),j=st(d);if(first||(!saving&&j!==lastJ)){lastJ=j;take(d)}}catch(e){if(first)$('#app').innerHTML='<p class="err">Can’t reach the game data. Check your connection and your Supabase settings.</p>'}}
+function picker(){$('#nav').innerHTML='';$('#app').innerHTML='<section class="card" style="margin-top:40px"><h1>Who’s this?</h1><p class="mut">Pick once on each phone.</p><button class="btn" data-w="a" style="margin:6px 0 14px">I’m Ajsa</button><br><input id="wp" type="password" placeholder="Afonso’s password (if set)" autocomplete="off"><button class="btn alt" data-w="p">I’m Afonso</button></section>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;
+if(w==='switch'){role='';unl=false;prev=false;try{localStorage.removeItem('alsRole');sessionStorage.removeItem('alsUnl')}catch(x){}render();return}
+if(w==='p'&&S.set&&S.set.pw){const hh=await sha($('#wp').value);if(hh!==S.set.pw)return toast('Wrong password');unl=true;try{sessionStorage.setItem('alsUnl',hh)}catch(x){}}
+role=w;try{localStorage.setItem('alsRole',w)}catch(x){}render()});
+try{role=localStorage.getItem('alsRole')||''}catch(e){role=''}
+tick(true);setInterval(()=>tick(false),6000);setInterval(()=>{if(S&&!sheetOpen)render()},60000);
+if(LOCAL)setTimeout(()=>toast('Demo mode: data stays on this device'),1500);
+</script></body></html>
